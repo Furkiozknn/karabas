@@ -185,7 +185,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @keyframes kbbar{from{height:0}}
 #kb-film p{position:absolute;left:6%;right:6%;bottom:17%;margin:0;text-align:center;font:700 clamp(18px,3.4vw,30px)/1.35 Fredoka,sans-serif;color:#fff8e7;text-shadow:0 2px 0 #3b2a1e,0 0 14px #000a;animation:kbline .6s ease-out both}
 @keyframes kbline{from{opacity:0;transform:translateY(12px)}}
-#kb-film small{position:absolute;right:16px;bottom:4%;z-index:1;font:500 14px Fredoka,sans-serif;color:#fff8e7cc}
+#kb-film small{position:absolute;left:16px;bottom:4%;z-index:1;font:500 14px Fredoka,sans-serif;color:#fff8e7cc}
 </style></head>
 <body class="loading">
 <canvas id="c" aria-label="Oyun alanı"></canvas>
@@ -4597,7 +4597,7 @@ const B = window.KBAndroid, H = window.__kb, $ = s => document.querySelector(s),
 // Dil: oyunun seçtiği; oyun henüz açılmadıysa kayıttaki, o da yoksa oyunun yaptığı gibi telefonun dili
 const en = () => { try { const l = K() ? K().save.lang : JSON.parse(localStorage.getItem('karabas.v1') || '{}').lang; return l === 'en' || (l !== 'tr' && !/^tr\b/i.test(navigator.language || 'tr')); } catch { return false; } }, L = (a, b) => en() ? b : a;
 const info = (() => { try { return JSON.parse(B?.info() || '{}'); } catch { return {}; } })();
-const SURUM = '0.3.1'; // web sürümü; Android kabuğu kendi sürümünü bildirir
+const SURUM = '0.3.2'; // web sürümü; Android kabuğu kendi sürümünü bildirir
 const click = q => { const e = $(q); if (!e || e.closest('[hidden]')) return false; e.click(); return true; };
 
 // ── Çentik ve sistem çubuğu payları (CSS pikseli) ──
@@ -4689,7 +4689,7 @@ function privacy(show) {
     const lines = L(['Yaylada akşam oluyor.', 'Çoban yaşlandı. Sürü artık sana emanet, Karabaş.', 'Güneş batmadan hepsini ağıla getir!'],
       ['Evening is coming to the meadow.', 'The shepherd is old now. The flock is yours to guard, Karabaş.', 'Bring them all home before the sun sets!']);
     const e = Object.assign(document.createElement('div'), { id: 'kb-film' }), root = document.documentElement; let n = -1, zaman = 0;
-    e.innerHTML = '<small>' + L('Geç ›', 'Skip ›') + '</small>'; document.body.append(e); root.classList.add('kb-film');
+    e.innerHTML = '<small>' + L('Geçmek için dokun', 'Tap to skip') + '</small>'; document.body.append(e); root.classList.add('kb-film');
     const bitir = () => { clearTimeout(zaman); removeEventListener('keydown', tus, true); e.remove(); root.classList.remove('kb-film'); pl.click(); };
     const tus = k => { if (k.repeat) return; k.preventDefault(); k.stopImmediatePropagation(); bitir(); };
     const sonraki = () => { if (++n >= lines.length) return bitir(); e.querySelector('p')?.remove(); e.append(Object.assign(document.createElement('p'), { textContent: lines[n] })); zaman = setTimeout(sonraki, 2900); };

@@ -32,7 +32,7 @@ Oyun kodu derlenmiş hâldedir, ayrı kaynak dosyaları bu depoda yoktur.
 
 ## Sürüm
 
-- `v0.3.1`: ilk yayın. Kısa giriş sahnesi.
+- `v0.3.2`: ilk yayın. Kısa giriş sahnesi.
 
 ## Lisans
 
